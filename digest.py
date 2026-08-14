@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""AI/tech news digest: fetch free RSS -> rank+summarize with one LLM call -> email via Resend.
+"""AI/tech news digest: fetch free RSS -> rank+summarize with one LLM call -> email via Gmail SMTP.
 
 Two runs/day (US Eastern):
   9AM  digest -> covers 5PM previous day .. 9AM  (overnight, flagship)
@@ -13,7 +13,6 @@ import sys
 import json
 import html
 import re
-import time
 import urllib.request
 import urllib.error
 from datetime import datetime, timedelta, timezone
@@ -119,7 +118,7 @@ def parse_feed(raw, source_host):
 
 def host_of(url):
     m = re.search(r"https?://([^/]+)/?", url)
-    return (m.group(1).replace("www.", "") if m else url)
+    return m.group(1).replace("www.", "") if m else url
 
 
 def fetch_hn(start_utc, end_utc):
@@ -179,7 +178,7 @@ def collect(start_utc, end_utc):
             d = it["date"]
             if d is None or not (start_utc <= d <= end_utc):
                 continue
-            key = (it["title"].lower()[:80])
+            key = it["title"].lower()[:80]
             if key in seen:
                 continue
             seen.add(key)
