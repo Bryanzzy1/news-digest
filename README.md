@@ -7,7 +7,7 @@ Two automated email digests a day, ranked by an LLM, near-zero cost.
 | Morning (flagship) | 9:00 AM | 5:00 PM prev day → 9:00 AM |
 | Afternoon | 5:00 PM | 9:00 AM → 5:00 PM |
 
-Sources: 11 free RSS feeds **plus all of Hacker News** in the window (via the Algolia HN API, ranked by points, not just the front page). One `gemini-2.0-flash` call (Google's free tier) ranks + writes a 2-3 sentence self-contained summary per story (no links, everything in the email body). Sends through your own Gmail (SMTP), so it arrives from you. DST handled automatically.
+Sources: free RSS feeds from `feeds.txt` **plus all of Hacker News** in the window, via the Algolia HN API, ranked by points rather than just the front page. One free-tier Gemini call ranks the stories and writes a single self-contained sentence per story, so everything lives in the email body with no links to click. Sends through your own Gmail over SMTP, so it arrives from you. DST is handled automatically.
 
 ## Setup
 
